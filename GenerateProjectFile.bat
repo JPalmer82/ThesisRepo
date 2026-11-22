@@ -1,0 +1,1 @@
+"C:/Program Files/Epic Games/UE_5.7/Engine/Build/BatchFiles/Build.bat" -project=%~dp0Thanatophobia.uproject -ProjectFiles
