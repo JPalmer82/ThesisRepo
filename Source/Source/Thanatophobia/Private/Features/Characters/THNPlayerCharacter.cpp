@@ -553,16 +553,19 @@ void ATHNPlayerCharacter::HandleInteractInput(const FInputActionValue& InputActi
 		
 			if (Cast<ITHNInteractableInterface>(Hit.GetComponent()))
 			{
-				Cast<ITHNInteractableInterface>(Hit.GetComponent())->OnInteract(this);
-				CurrentInteractComponent = Hit.GetComponent();
-				IsInteracting = true;
-				
-				if (AActor* HitActor = Hit.GetActor())
+				//TODO: OnInteract should return a bool so we can check for additional interaction requirements
+				if (Cast<ITHNInteractableInterface>(Hit.GetComponent())->OnInteract(this))
 				{
-					if (UTHNPuzzleInfoComponent* PuzzleInfoComponent = HitActor->GetComponentByClass<UTHNPuzzleInfoComponent>())
+					CurrentInteractComponent = Hit.GetComponent();
+					IsInteracting = true;
+				
+					if (AActor* HitActor = Hit.GetActor())
 					{
-						if (IsValid(PuzzleInfoComponent->PuzzleInfo.InputContext))
-							SwitchToMappingContext(PuzzleInfoComponent->PuzzleInfo.InputContext);
+						if (UTHNPuzzleInfoComponent* PuzzleInfoComponent = HitActor->GetComponentByClass<UTHNPuzzleInfoComponent>())
+						{
+							if (IsValid(PuzzleInfoComponent->PuzzleInfo.InputContext))
+								SwitchToMappingContext(PuzzleInfoComponent->PuzzleInfo.InputContext);
+						}
 					}
 				}
 			}

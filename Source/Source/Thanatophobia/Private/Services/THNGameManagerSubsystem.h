@@ -34,7 +34,7 @@ struct FGameFlags
 };
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnGameStateChangedDelegate, EGameState, PreviousGameState, EGameState, NextGameState);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnGameFlagsChangedDelegate);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGameFlagsChangedDelegate, FGameFlags, GameFlags);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerKilledDelegate);
 
 UCLASS()
@@ -67,6 +67,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void OnIncubatorPuzzleComplete();
+
+	UFUNCTION(BlueprintCallable)
+	void OnExperimentationPuzzleComplete();
 	
 	UFUNCTION(BlueprintCallable, Category="Debug")
 	void Debug_ChangeGameFlags(FGameFlags NewGameFlags);

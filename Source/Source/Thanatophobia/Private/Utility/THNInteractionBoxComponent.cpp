@@ -11,9 +11,10 @@ UTHNInteractionBoxComponent::UTHNInteractionBoxComponent(const FObjectInitialize
 	SetCollisionResponseToChannel(ECC_Interactable, ECR_Block);
 }
 
-void UTHNInteractionBoxComponent::OnInteract(AActor* InitiatorActor)
+bool UTHNInteractionBoxComponent::OnInteract(AActor* InitiatorActor)
 {
 	OnBoxInteract.Broadcast(InitiatorActor);
+	return true;
 }
 
 void UTHNInteractionBoxComponent::OnInteractEnd(AActor* InitiatorActor)

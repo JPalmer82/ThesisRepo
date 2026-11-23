@@ -41,27 +41,6 @@ ATHNExperimentationPuzzle::ATHNExperimentationPuzzle()
 	WaveBLInteractionBox->SetCollisionResponseToChannel(ECC_Interactable, ECR_Block);
 	WaveBRInteractionBox->SetCollisionResponseToChannel(ECC_Interactable, ECR_Block);
 	
-	//Adjustment buttons
-	// WaveSwitcherCollider = CreateDefaultSubobject<UBoxComponent>("WaveSwitcherCollider");
-	// AmplitudeCollider = CreateDefaultSubobject<UBoxComponent>("AmplitudeCollider");
-	// FrequencyCollider = CreateDefaultSubobject<UBoxComponent>("FrequencyCollider");
-	// PhaseCollider = CreateDefaultSubobject<UBoxComponent>("PhaseCollider");
-	//
-	// WaveSwitcherCollider->SetupAttachment(RootComponent);
-	// AmplitudeCollider->SetupAttachment(RootComponent);
-	// FrequencyCollider->SetupAttachment(RootComponent);
-	// PhaseCollider->SetupAttachment(RootComponent);
-	//
-	// WaveSwitcherCollider->SetCollisionResponseToAllChannels(ECR_Ignore);
-	// AmplitudeCollider->SetCollisionResponseToAllChannels(ECR_Ignore);
-	// FrequencyCollider->SetCollisionResponseToAllChannels(ECR_Ignore);
-	// PhaseCollider->SetCollisionResponseToAllChannels(ECR_Ignore);
-	//
-	// WaveSwitcherCollider->SetCollisionResponseToChannel(ECC_Interactable, ECR_Ignore);
-	// AmplitudeCollider->SetCollisionResponseToChannel(ECC_Interactable, ECR_Ignore);
-	// FrequencyCollider->SetCollisionResponseToChannel(ECC_Interactable, ECR_Ignore);
-	// PhaseCollider->SetCollisionResponseToChannel(ECC_Interactable, ECR_Ignore);
-	
 	PuzzleInfoComponent = CreateDefaultSubobject<UTHNPuzzleInfoComponent>("PuzzleInfoComponent");
 	
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
@@ -69,6 +48,7 @@ ATHNExperimentationPuzzle::ATHNExperimentationPuzzle()
 	
 	WidgetComponent = CreateDefaultSubobject<UWidgetComponent>("WidgetComponent");
 	WidgetComponent->SetupAttachment(RootComponent);
+	WidgetComponent->SetTickWhenOffscreen(true);
 }
 
 // Called when the game starts or when spawned
@@ -86,6 +66,13 @@ void ATHNExperimentationPuzzle::BeginPlay()
 	PuzzleMesh->SetMaterial(1, PuzzleScreenMaterialInstance);
 	
 	SetActorTickEnabled(false);
+	
+	DisablePuzzle();
+	
+	if (UTHNGameManagerSubsystem* GameManager = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>())
+	{
+		GameManager->OnGameFlagsChanged.AddUniqueDynamic(this, &ATHNExperimentationPuzzle::EnablePuzzle);
+	}
 }
 
 // Called every frame
@@ -208,9 +195,33 @@ bool ATHNExperimentationPuzzle::CheckSolution()
 	{
 		return false;
 	}
+	
 	UE_LOG(LogTemp, Warning, TEXT("PASSED - Difference: %f"), totalDifference);
 	GEngine->AddOnScreenDebugMessage(0, 8, FColor::Red, TEXT("PUZZLE COMPLETE"));
+	
 	IsPuzzleComplete = true;
+	OnExperimentationPuzzleComplete.Broadcast();
 	return true;
+}
+
+void ATHNExperimentationPuzzle::EnablePuzzle(FGameFlags GameFlags)
+{
+	UE_LOG(LogTemp, Warning, TEXT("Incub: %d\nOffice: %d\nExper: %d"), GameFlags.IncubatorPuzzleComplete, GameFlags.OfficePuzzleComplete, GameFlags.ExperimentationPuzzleComplete);
+	if (GameFlags.OfficePuzzleComplete && GameFlags.IncubatorPuzzleComplete)
+	{
+		InteractionBox->EnableInteraction();
+		WaveBLInteractionBox->SetCollisionResponseToChannel(ECC_Interactable, ECR_Block);
+		WaveBRInteractionBox->SetCollisionResponseToChannel(ECC_Interactable, ECR_Block);
+		PuzzleMesh->SetMaterial(1, PuzzleScreenMaterialInstance);
+		SetActorTickEnabled(true);
+	}
+}
+
+void ATHNExperimentationPuzzle::DisablePuzzle()
+{
+	InteractionBox->DisableInteraction();
+	WaveBLInteractionBox->SetCollisionResponseToChannel(ECC_Interactable, ECR_Ignore);
+	WaveBRInteractionBox->SetCollisionResponseToChannel(ECC_Interactable, ECR_Ignore);
+	PuzzleMesh->SetMaterial(1, nullptr);
 }
 

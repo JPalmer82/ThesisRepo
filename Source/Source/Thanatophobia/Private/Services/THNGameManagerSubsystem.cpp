@@ -76,6 +76,7 @@ void UTHNGameManagerSubsystem::RegisterExperimentationPuzzle(ATHNExperimentation
 	if (ExperimentationPuzzle == nullptr)
 	{
 		ExperimentationPuzzle = InExperimentationPuzzle;
+		ExperimentationPuzzle->OnExperimentationPuzzleComplete.AddUniqueDynamic(this, &UTHNGameManagerSubsystem::OnExperimentationPuzzleComplete);
 	}
 	else
 	{
@@ -88,15 +89,14 @@ void UTHNGameManagerSubsystem::OnIncubatorPuzzleComplete()
 	if (!CurrentGameFlags.IncubatorPuzzleComplete)
 	{
 		CurrentGameFlags.IncubatorPuzzleComplete = true;
-		OnGameFlagsChanged.Broadcast();
-		UE_LOG(LogTemp, Warning, TEXT("OnDataPoisoningPuzzleComplete"));
+		OnGameFlagsChanged.Broadcast(CurrentGameFlags);
 	}
 }
 
 void UTHNGameManagerSubsystem::Debug_ChangeGameFlags(FGameFlags NewGameFlags)
 {
 	CurrentGameFlags = NewGameFlags;
-	OnGameFlagsChanged.Broadcast();
+	OnGameFlagsChanged.Broadcast(CurrentGameFlags);
 }
 
 void UTHNGameManagerSubsystem::OnDataPoisoningPuzzleComplete()
@@ -104,7 +104,15 @@ void UTHNGameManagerSubsystem::OnDataPoisoningPuzzleComplete()
 	if (!CurrentGameFlags.OfficePuzzleComplete)
 	{
 		CurrentGameFlags.OfficePuzzleComplete = true;
-		OnGameFlagsChanged.Broadcast();
-		UE_LOG(LogTemp, Warning, TEXT("OnDataPoisoningPuzzleComplete"));
+		OnGameFlagsChanged.Broadcast(CurrentGameFlags);
+	}
+}
+
+void UTHNGameManagerSubsystem::OnExperimentationPuzzleComplete()
+{
+	if (!CurrentGameFlags.ExperimentationPuzzleComplete)
+	{
+		CurrentGameFlags.ExperimentationPuzzleComplete = true;
+		OnGameFlagsChanged.Broadcast(CurrentGameFlags);
 	}
 }

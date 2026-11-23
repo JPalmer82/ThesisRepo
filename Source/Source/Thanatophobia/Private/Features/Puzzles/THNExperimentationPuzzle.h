@@ -6,12 +6,15 @@
 #include "GameFramework/Actor.h"
 #include "THNExperimentationPuzzle.generated.h"
 
+struct FGameFlags;
 class UBoxComponent;
 class UWidgetComponent;
 class UCameraComponent;
 class UTHNPuzzleInfoComponent;
 class UTHNCameraManagerSubsystem;
 class UTHNInteractionBoxComponent;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnExperimentationPuzzleCompleteDelegate);
 
 USTRUCT(BlueprintType)
 struct FTHNExperimentationWave
@@ -44,6 +47,8 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
+	
+	FOnExperimentationPuzzleCompleteDelegate OnExperimentationPuzzleComplete;
 	
 	UPROPERTY(EditDefaultsOnly)
 	TObjectPtr<UCameraComponent> Camera;
@@ -128,4 +133,8 @@ private:
 	void InitializePuzzleWidget();
 	
 	bool CheckSolution();
+	
+	UFUNCTION()
+	void EnablePuzzle(FGameFlags GameFlags);
+	void DisablePuzzle();
 };

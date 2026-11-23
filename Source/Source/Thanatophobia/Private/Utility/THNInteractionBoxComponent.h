@@ -24,7 +24,7 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FTHNInteractEndBoxDelegate OnBoxInteractEnd;
 	
-	virtual void OnInteract(AActor* InitiatorActor) override;
+	virtual bool OnInteract(AActor* InitiatorActor) override;
 	virtual void OnInteractEnd(AActor* InitiatorActor) override;
 	
 	void DisableInteraction();
