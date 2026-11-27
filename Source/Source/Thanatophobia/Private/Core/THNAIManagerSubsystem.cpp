@@ -24,7 +24,13 @@ void UTHNAIManagerSubsystem::Deinitialize()
 
 void UTHNAIManagerSubsystem::ActivateClosestEnemy()
 {
+	if (GetWorld()->GetTimerManager().IsTimerActive(ActivationTimerHandler) || GetWorld()->GetTimerManager().IsTimerActive(PlayerCharacter->KilledEnemyTimerHandle))
+	{
+		return;
+	}
+	
 	float ClosestDist = MAX_FLT;
+	ATHNPossessableCharacter* FoundClosestEnemy = nullptr;
 
 	for (ATHNPossessableCharacter* Enemy : AIEnemies)
 	{
@@ -41,7 +47,7 @@ void UTHNAIManagerSubsystem::ActivateClosestEnemy()
 			if (PathLength < ClosestDist)
 			{
 				ClosestDist = PathLength;
-				ClosestEnemy = Enemy;
+				FoundClosestEnemy = Enemy;
 			}
 			UE_LOG(LogTemp, Warning, TEXT("%s had line of sight and was %.2f away from player"), *Enemy->GetName(), PathLength)
 			continue;
@@ -68,30 +74,25 @@ void UTHNAIManagerSubsystem::ActivateClosestEnemy()
 			if (PathLength < ClosestDist)
 			{
 				ClosestDist = PathLength;
-				ClosestEnemy = Enemy;
+				FoundClosestEnemy = Enemy;
 			}
 		}
-
 	}
 
+	ClosestEnemy = FoundClosestEnemy;
 
 	if (IsValid(ClosestEnemy) && ClosestEnemy->GetComponentByClass<UTHNPossessableActorComponent>()->bDoesDroneExist == false)
 	{
 		UE_LOG(LogTemp, Error, TEXT("%s was valid"), *ClosestEnemy->GetName());
 
-		if (GetWorld()->GetTimerManager().IsTimerActive(ActivationTimerHandler) || GetWorld()->GetTimerManager().IsTimerActive(PlayerCharacter->KilledEnemyTimerHandle))
-		{
-			return;
-		}
-
-		GetWorld()->GetTimerManager().SetTimer(ActivationTimerHandler, this, &UTHNAIManagerSubsystem::DronePossession, ActivationWaitTime);
-
-		if (IsValid(LastActivated))
+		if (IsValid(LastActivated) && LastActivated != ClosestEnemy)
 		{
 			DeactivatePreviousEnemy();
 		}
 
 		LastActivated = ClosestEnemy;
+		
+		GetWorld()->GetTimerManager().SetTimer(ActivationTimerHandler, this, &UTHNAIManagerSubsystem::DronePossession, ActivationWaitTime);
 	}
 }
 

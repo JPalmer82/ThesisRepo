@@ -122,13 +122,14 @@ void ATHNPlayerCharacter::PlayGrabbedAnimation()
 	{
 		return;
 	}
+	UTHNCameraManagerSubsystem* CameraSubsystem = GetGameInstance()->GetSubsystem<UTHNCameraManagerSubsystem>();
+	CameraSubsystem->ReturnToDefaultCamera(Cast<ATHNPlayerController>(UGameplayStatics::GetPlayerController(this, 0)));
 
 	SetActorTickEnabled(true);
 	if (IsValid(GrabbedMontage))
 	{
 		BaseMeshAnimInstance->Montage_Play(GrabbedMontage);
 		WorldSpaceAnimInstance->Montage_Play(GrabbedMontage);
-		SetActorTickEnabled(false);
 		BaseMeshAnimInstance->OnMontageEnded.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnMontageFinished);
 	}
 }
@@ -139,6 +140,7 @@ void ATHNPlayerCharacter::OnMontageFinished(UAnimMontage* Montage, bool bInterru
 	{
 		return;
 	}
+	SetActorTickEnabled(false);
 
 	UE_LOG(LogTemp, Warning, TEXT("Enemy Grabbed Player!"))
 	UGameplayStatics::OpenLevel(GetWorld(), FName("MainMenuLevel"));
@@ -391,8 +393,13 @@ void ATHNPlayerCharacter::HandleShootInput(const FInputActionValue& InputActionV
 {
 	if (BaseMeshAnimInstance->IsFiring || WorldSpaceAnimInstance->IsFiring)
 		return;
+
+	if (bIsProbeEquipped == true)
+	{
+		return;
+	}
 	
-	if (CameraComponent && BulletChambers[CurrentBulletIndex] == true && !bIsProbeEquipped)
+	if (CameraComponent && BulletChambers[CurrentBulletIndex] == true)
 	{
 		//UE_LOG(LogTemp, Error, TEXT("Firing, IsFiring is: %s"), BaseMeshAnimInstance->IsFiring ? TEXT("TRUE") : TEXT("FALSE"));
 		BaseMeshAnimInstance->IsFiring = true;
