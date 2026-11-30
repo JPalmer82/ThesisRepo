@@ -88,18 +88,6 @@ private:
 	UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))
 	TObjectPtr<UTHNInteractionBoxComponent> InteractionBox;
 	
-	// UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))
-	// TObjectPtr<UBoxComponent> WaveSwitcherCollider;
-	//
-	// UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))
-	// TObjectPtr<UBoxComponent> AmplitudeCollider;
-	//
-	// UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))
-	// TObjectPtr<UBoxComponent> FrequencyCollider;
-	//
-	// UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))
-	// TObjectPtr<UBoxComponent> PhaseCollider;
-	
 	UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))
 	TObjectPtr<UBoxComponent> WaveBLInteractionBox;
 	
