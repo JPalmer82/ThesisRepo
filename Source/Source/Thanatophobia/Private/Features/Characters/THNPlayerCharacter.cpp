@@ -143,7 +143,8 @@ void ATHNPlayerCharacter::OnMontageFinished(UAnimMontage* Montage, bool bInterru
 	SetActorTickEnabled(false);
 
 	UE_LOG(LogTemp, Warning, TEXT("Enemy Grabbed Player!"))
-	UGameplayStatics::OpenLevel(GetWorld(), FName("MainMenuLevel"));
+	UTHNGameManagerSubsystem* GameManager = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>();
+	GameManager->ResetGame();
 }
 
 void ATHNPlayerCharacter::OnGameStateChanged(EGameState PreviousGameState, EGameState NewGameState)

@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Subsystems/GameInstanceSubsystem.h"
+#include "Subsystems/WorldSubsystem.h"
 #include "THNGameManagerSubsystem.generated.h"
 
 class ATHNExperimentationPuzzle;
@@ -59,7 +59,7 @@ public:
 	EGameState GetCurrentGameState() const { return CurrentGameState; }
 	
 	UFUNCTION(BlueprintCallable)
-	void KillPlayer();
+	void ResetGame();
 	
 	//These blueprint functions will need to be replaced once the incubator puzzle is updated
 	UFUNCTION(BlueprintCallable)

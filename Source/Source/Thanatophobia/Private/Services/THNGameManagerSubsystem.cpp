@@ -3,10 +3,12 @@
 
 #include "Services/THNGameManagerSubsystem.h"
 
+#include "THNPowerManagerSubsystem.h"
 #include "Core/THNCameraManagerSubsystem.h"
 #include "Features/Characters/THNPlayerCharacter.h"
 #include "Features/Puzzles/THNDataPoisoningPuzzle.h"
 #include "Features/Puzzles/THNExperimentationPuzzle.h"
+#include "Kismet/GameplayStatics.h"
 
 void UTHNGameManagerSubsystem::SwitchGameState(EGameState NewGameState)
 {
@@ -21,7 +23,7 @@ bool UTHNGameManagerSubsystem::TrySwitchGameState(const EGameState& NewGameState
 	return true;
 }
 
-void UTHNGameManagerSubsystem::KillPlayer()
+void UTHNGameManagerSubsystem::ResetGame()
 {
 	PlayerCharacter = nullptr;
 	ExperimentationPuzzle = nullptr;
@@ -31,6 +33,11 @@ void UTHNGameManagerSubsystem::KillPlayer()
 	TrySwitchGameState(EGameState::Default);
 	CurrentGameFlags = FGameFlags();
 	OnPlayerKilled.Broadcast();
+	
+	UTHNPowerManagerSubsystem* PowerManagerSubsystem = GetGameInstance()->GetSubsystem<UTHNPowerManagerSubsystem>();
+	PowerManagerSubsystem->Reset();
+	
+	UGameplayStatics::OpenLevel(GetWorld(), FName("MainMenuLevel"));
 }
 
 void UTHNGameManagerSubsystem::RegisterIncubatorPuzzle(AActor* InIncubatorPuzzleActor)

@@ -64,7 +64,7 @@ void UTHNPauseMenuWidget::OnSlotPressed(UTHNMainMenuSlotWidget* MenuSlot)
 	else if (MenuSlot == MainMenuSlot)
 	{
 		//Returns to MainMenu
-		GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->KillPlayer();
+		GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->ResetGame();
 		UGameplayStatics::OpenLevel(GetWorld(), FName("MainMenuLevel"));
 	}
 }

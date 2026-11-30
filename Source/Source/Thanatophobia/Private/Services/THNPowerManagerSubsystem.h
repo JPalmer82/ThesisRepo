@@ -65,6 +65,8 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FTHNRnDPowerDeactivatedDelegate OnSecurityPowerDeactivated;
 	
+	void Reset();
+	
 	bool TryRemovePowerCell();
 	bool TryAddPowerCell();
 	

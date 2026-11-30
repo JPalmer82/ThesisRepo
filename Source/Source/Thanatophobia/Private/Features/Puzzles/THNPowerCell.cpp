@@ -23,6 +23,13 @@ ATHNPowerCell::ATHNPowerCell()
 	InteractionBox->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerCell::OnInteract);
 }
 
+void ATHNPowerCell::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	Super::EndPlay(EndPlayReason);
+	
+	InteractionBox->OnBoxInteract.RemoveDynamic(this, &ATHNPowerCell::OnInteract);
+}
+
 // Called when the game starts or when spawned
 void ATHNPowerCell::BeginPlay()
 {

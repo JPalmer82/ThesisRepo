@@ -81,6 +81,23 @@ void UTHNPowerManagerSubsystem::HandlePowerSlotUpdated(TObjectPtr<ATHNPowerDistr
 	}
 }
 
+void UTHNPowerManagerSubsystem::Reset()
+{
+	PowerDistributor = nullptr;
+	for (int i = 0; i < RoomStates.Num(); i++)
+	{
+		if (i == EPoweredRooms::ResearchAndDevelopment)
+		{
+			RoomStates[i] = true;
+		}
+		else
+		{
+			RoomStates[i] = false;
+		}
+	}
+	PowerCellCount = 0;
+}
+
 bool UTHNPowerManagerSubsystem::TryRemovePowerCell()
 {
 	if (PowerCellCount <= 0)
