@@ -116,12 +116,13 @@ void ATHNPlayerCharacter::StopAllMontages()
 	BaseMeshAnimInstance->StopAllMontages(.2f);
 }
 
-void ATHNPlayerCharacter::PlayGrabbedAnimation()
+void ATHNPlayerCharacter::PlayGrabbedAnimation(FName EnemyType)
 {
 	if (bHasBeenGrabbed)
 	{
 		return;
 	}
+
 	UTHNCameraManagerSubsystem* CameraSubsystem = GetGameInstance()->GetSubsystem<UTHNCameraManagerSubsystem>();
 	CameraSubsystem->ReturnToDefaultCamera(Cast<ATHNPlayerController>(UGameplayStatics::GetPlayerController(this, 0)));
 
@@ -130,6 +131,7 @@ void ATHNPlayerCharacter::PlayGrabbedAnimation()
 	{
 		BaseMeshAnimInstance->Montage_Play(GrabbedMontage);
 		WorldSpaceAnimInstance->Montage_Play(GrabbedMontage);
+		BaseMeshAnimInstance->Montage_JumpToSection(EnemyType, GrabbedMontage);
 		BaseMeshAnimInstance->OnMontageEnded.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnMontageFinished);
 	}
 }
@@ -142,9 +144,16 @@ void ATHNPlayerCharacter::OnMontageFinished(UAnimMontage* Montage, bool bInterru
 	}
 	SetActorTickEnabled(false);
 
-	UE_LOG(LogTemp, Warning, TEXT("Enemy Grabbed Player!"))
-	UTHNGameManagerSubsystem* GameManager = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>();
-	GameManager->ResetGame();
+	if (bHasBeenGrabbed == true)
+	{
+		UTHNGameManagerSubsystem* GameManager = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>();
+		GameManager->ResetGame();
+	}
+	else
+	{
+		GameManagerSubsystem->TrySwitchGameState(EGameState::Default);
+		bBreakoutInputPressed = false;
+	}
 }
 
 void ATHNPlayerCharacter::OnGameStateChanged(EGameState PreviousGameState, EGameState NewGameState)
@@ -287,6 +296,9 @@ void ATHNPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 
 		//Pause Context
 		EnhancedInputComponent->BindAction(PauseInputAction, ETriggerEvent::Triggered, this, &ATHNPlayerCharacter::TogglePause);
+
+		//Breakout of Grab Context
+		EnhancedInputComponent->BindAction(BreakoutInputAction, ETriggerEvent::Triggered, this, &ATHNPlayerCharacter::OnHandleBreakoutInput);
 
 		//Reload Context
 		EnhancedInputComponent->BindAction(StartReloadInputAction, ETriggerEvent::Triggered, this, &ATHNPlayerCharacter::HandleReloadStartInput);
@@ -634,6 +646,14 @@ void ATHNPlayerCharacter::TogglePause(const FInputActionValue& InputActionValue)
 	//		PauseMenuWidget->RemoveFromParent();
 	//	}
 	//}
+}
+
+void ATHNPlayerCharacter::OnHandleBreakoutInput(const FInputActionValue& InputActionValue)
+{
+	if (BaseMeshAnimInstance->Montage_IsPlaying(GrabbedMontage))
+	{
+		bBreakoutInputPressed = true;
+	}
 }
 
 void ATHNPlayerCharacter::HandleReloadEndInput(const FInputActionValue& InputActionValue)

@@ -66,7 +66,7 @@ public:
 	FOnRevolverFiredDelegate OnRevolverFired;
 
 	UFUNCTION()
-	void PlayGrabbedAnimation();
+	void PlayGrabbedAnimation(FName EnemyType);
 
 	UFUNCTION()
 	void OnMontageFinished(UAnimMontage* Montage, bool bInterrupted);
@@ -153,6 +153,9 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Controls")
 	UInputAction* PauseInputAction;
+
+	UPROPERTY(EditAnywhere, Category = "Controls")
+	UInputAction* BreakoutInputAction;
 	
 	//Experimentation Puzzle
 	UPROPERTY(EditAnywhere, Category = "Controls")
@@ -276,6 +279,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Enemy Grabbing Player")
 	class ATHNPossessableCharacter* EnemyGrabbing = nullptr;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Animation")
+	bool bBreakoutInputPressed = false;
+
 	/*****************************************************/
 	/*                    Pause Menu                     */
 	/*****************************************************/
@@ -303,6 +309,7 @@ private:
 	void HandleInteractInput(const FInputActionValue& InputActionValue);
 
 	void TogglePause(const FInputActionValue& InputActionValue);
+	void OnHandleBreakoutInput(const FInputActionValue& InputActionValue);
 
 	//Reload Context
 	void HandleReloadEndInput(const FInputActionValue& InputActionValue);

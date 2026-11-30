@@ -65,4 +65,7 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
 	UAnimMontage* GrabAnimationMontage;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite,  Category = "Enemy Type")
+	FName EnemyType;
 };

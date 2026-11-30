@@ -28,12 +28,16 @@ void UTHNGrabSphereComponent::OnOverlapBegin(UPrimitiveComponent * OverlappedCom
 
 		OwnerEnemy->PlayEnemyGrabAnimation();
 		OwnerEnemy->bIsGrabbing = true;
-		PlayerCharacter->PlayGrabbedAnimation();
+		PlayerCharacter->PlayGrabbedAnimation(OwnerEnemy->EnemyType);
 		PlayerCharacter->bHasBeenGrabbed = true;
 	}
 }
 
 void UTHNGrabSphereComponent::OnOverlapEnd(UPrimitiveComponent * OverlappedComponent, AActor * OtherActor, UPrimitiveComponent * OtherComp, int32 OtherBodyIndex)
 {
-
+	if (OtherActor == PlayerCharacter && IsValid(PlayerCharacter))
+	{
+		OwnerEnemy->bIsGrabbing = false;
+		PlayerCharacter->bHasBeenGrabbed = false;
+	}
 }
