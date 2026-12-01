@@ -855,43 +855,6 @@ void ATHNPlayerCharacter::HandleExperimentationClickStartInput(const FInputActio
 	}
 }
 
-void ATHNPlayerCharacter::HandleExperimentationClickEndInput(const FInputActionValue& InputActionValue)
-{
-	UE_LOG(LogTemp, Warning, TEXT("CLICK END"));
-	IsLookFrozen = false;
-	IsAdjustingPhaseAmp = false;
-	ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
-	if (Puzzle)
-	{
-		Puzzle->SetBLWaveActive(false);
-		Puzzle->SetBRWaveActive(false);
-	}
-}
-
-void ATHNPlayerCharacter::HandleWaveAdjustmentInput(const FInputActionValue& InputActionValue)
-{
-	if (!IsLookFrozen)
-		return;
-	
-	if (IsAdjustingPhaseAmp)
-	{
-		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
-		if (Puzzle)
-			Puzzle->AdjustPhaseAmp(InputActionValue.Get<FVector2D>().X, InputActionValue.Get<FVector2D>().Y);
-	}
-	else if (IsAdjustingFrequency)
-	{
-		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
-		if (Puzzle)
-			Puzzle->AdjustFrequency(InputActionValue.Get<FVector2D>().X);
-	}
-}
-
-void ATHNPlayerCharacter::HandleFreqAdjustmentInput(const FInputActionValue& InputActionValue)
-{
-	if (!IsLookFrozen)
-		return;
-}
 
 void ATHNPlayerCharacter::HandleFreqAdjustmentStartInput(const FInputActionValue& InputActionValue)
 {
@@ -932,6 +895,45 @@ void ATHNPlayerCharacter::HandleFreqAdjustmentStartInput(const FInputActionValue
 		}
 	}
 }
+
+void ATHNPlayerCharacter::HandleExperimentationClickEndInput(const FInputActionValue& InputActionValue)
+{
+	UE_LOG(LogTemp, Warning, TEXT("CLICK END"));
+	IsLookFrozen = false;
+	IsAdjustingPhaseAmp = false;
+	ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
+	if (Puzzle)
+	{
+		Puzzle->SetBLWaveActive(false);
+		Puzzle->SetBRWaveActive(false);
+	}
+}
+
+void ATHNPlayerCharacter::HandleWaveAdjustmentInput(const FInputActionValue& InputActionValue)
+{
+	if (!IsLookFrozen)
+		return;
+	
+	if (IsAdjustingPhaseAmp)
+	{
+		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
+		if (Puzzle)
+			Puzzle->AdjustPhaseAmp(InputActionValue.Get<FVector2D>().X, InputActionValue.Get<FVector2D>().Y);
+	}
+	else if (IsAdjustingFrequency)
+	{
+		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
+		if (Puzzle)
+			Puzzle->AdjustFrequency(InputActionValue.Get<FVector2D>().X);
+	}
+}
+
+void ATHNPlayerCharacter::HandleFreqAdjustmentInput(const FInputActionValue& InputActionValue)
+{
+	if (!IsLookFrozen)
+		return;
+}
+
 
 void ATHNPlayerCharacter::HandleFreqAdjustmentEndInput(const FInputActionValue& InputActionValue)
 {

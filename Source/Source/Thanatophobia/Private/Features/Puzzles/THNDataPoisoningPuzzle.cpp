@@ -66,8 +66,8 @@ void ATHNDataPoisoningPuzzle::BeginPlay()
 	
 	DataPoisoningWidget = Cast<UTHNDataPoisoningWidget>(Widget->GetWidget());
 	
-	UTHNPuzzleManagerSubsystem* PuzzleManagerSubsystem = UGameplayStatics::GetGameInstance(GetWorld())->GetSubsystem<UTHNPuzzleManagerSubsystem>();
-	PuzzleManagerSubsystem->RegisterDataPoisoningPuzzle(this);
+	UTHNGameManagerSubsystem* GameManagerSubsystem = UGameplayStatics::GetGameInstance(GetWorld())->GetSubsystem<UTHNGameManagerSubsystem>();
+	GameManagerSubsystem->RegisterDataPoisoningPuzzle(this);
 	
 	TArray<FName> Rows = SentimentTable->GetRowNames();
 	int RandOffset = FMath::RandRange(0, Rows.Num() - 1);

@@ -45,7 +45,7 @@ private:
 	void OnButtonClicked();
 	
 	UPROPERTY()
-	TSoftObjectPtr<ATHNDataPoisoningPuzzle> DataPoisoningPuzzle;
+	TObjectPtr<ATHNDataPoisoningPuzzle> DataPoisoningPuzzle;
 	
 	bool IsClicked = false;
 	

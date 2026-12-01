@@ -11,6 +11,7 @@
 #include "Components/WidgetSwitcher.h"
 #include "THNDataPoisoningWidget.generated.h"
 
+class UTHNGameManagerSubsystem;
 class UImage;
 class ATHNDataPoisoningPuzzle;
 class UTHNPuzzleManagerSubsystem;
@@ -59,7 +60,7 @@ private:
 	TArray<UTHNDataPoisoningWord*> Words;
 	
 	UPROPERTY()
-	TSoftObjectPtr<UTHNPuzzleManagerSubsystem> PuzzleManager;
+	TSoftObjectPtr<UTHNGameManagerSubsystem> GameManager;
 	
 	UPROPERTY()
 	TSoftObjectPtr<ATHNDataPoisoningPuzzle> DataPoisoningPuzzle;

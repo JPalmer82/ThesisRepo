@@ -91,6 +91,18 @@ void UTHNGameManagerSubsystem::RegisterExperimentationPuzzle(ATHNExperimentation
 	}
 }
 
+void UTHNGameManagerSubsystem::RegisterDataPoisoningPuzzle(const TObjectPtr<ATHNDataPoisoningPuzzle> Puzzle)
+{
+	if (DataPoisoningPuzzle == nullptr)
+	{
+		DataPoisoningPuzzle = Puzzle;
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("THN: %s is already registered"), *Puzzle->GetName());
+	}
+}
+
 void UTHNGameManagerSubsystem::OnIncubatorPuzzleComplete()
 {
 	if (!CurrentGameFlags.IncubatorPuzzleComplete)
@@ -103,6 +115,10 @@ void UTHNGameManagerSubsystem::OnIncubatorPuzzleComplete()
 void UTHNGameManagerSubsystem::Debug_ChangeGameFlags(FGameFlags NewGameFlags)
 {
 	CurrentGameFlags = NewGameFlags;
+	
+	if (CurrentGameFlags.OfficePuzzleComplete)
+		OfficePuzzle->HandlePuzzleSucceeded();
+	
 	OnGameFlagsChanged.Broadcast(CurrentGameFlags);
 }
 
@@ -123,3 +139,4 @@ void UTHNGameManagerSubsystem::OnExperimentationPuzzleComplete()
 		OnGameFlagsChanged.Broadcast(CurrentGameFlags);
 	}
 }
+
