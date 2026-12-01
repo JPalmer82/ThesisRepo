@@ -7,7 +7,7 @@
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
-#include "Core/THNPuzzleManagerSubsystem.h"
+#include "Services/THNGameManagerSubsystem.h"
 #include "THNDataPoisoningWord.generated.h"
 
 class ATHNDataPoisoningPuzzle;

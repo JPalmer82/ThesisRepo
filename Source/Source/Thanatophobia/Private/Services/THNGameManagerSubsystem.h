@@ -33,6 +33,15 @@ struct FGameFlags
 	bool ExperimentationPuzzleComplete = false;
 };
 
+USTRUCT(Blueprintable)
+struct FDataPoisoningWord
+{
+	GENERATED_BODY()
+	
+	FString Word = "NULL";
+	FString Sentiment = "NULL";
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnGameStateChangedDelegate, EGameState, PreviousGameState, EGameState, NextGameState);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGameFlagsChangedDelegate, FGameFlags, GameFlags);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerKilledDelegate);

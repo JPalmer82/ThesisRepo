@@ -5,13 +5,10 @@
 
 #include "THNPuzzleInfoComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "Components/BoxComponent.h"
-#include "Components/Image.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/WidgetComponent.h"
 #include "Components/WidgetInteractionComponent.h"
 #include "Core/THNCameraManagerSubsystem.h"
-#include "Core/THNPuzzleManagerSubsystem.h"
 #include "Features/Characters/THNPlayerController.h"
 #include "Features/UI/THNDataPoisoningWidget.h"
 #include "Kismet/GameplayStatics.h"

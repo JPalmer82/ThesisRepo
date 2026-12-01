@@ -7,8 +7,6 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Components/Image.h"
 #include "Components/TileView.h"
-#include "Components/WidgetComponent.h"
-#include "Core/THNPuzzleManagerSubsystem.h"
 #include "Features/Puzzles/THNDataPoisoningPuzzle.h"
 #include "Services/THNGameManagerSubsystem.h"
 

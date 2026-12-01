@@ -5,7 +5,6 @@
 
 #include "THNDataPoisoningWidget.h"
 #include "Blueprint/WidgetTree.h"
-#include "Core/THNPuzzleManagerSubsystem.h"
 #include "Features/Puzzles/THNDataPoisoningPuzzle.h"
 #include "Services/THNGameManagerSubsystem.h"
 
