@@ -38,16 +38,18 @@ void UTHNPlayerInputWindowNotifyState::NotifyTick(USkeletalMeshComponent* MeshCo
 	}
 
 	ATHNPlayerCharacter* PlayerCharacter = Cast<ATHNPlayerCharacter>(MeshComp->GetOwner());
-	UTHNAnimInstance* PlayerAnimInstance = PlayerCharacter->GetBaseAnimInstance();
+	UTHNAnimInstance* PlayerBaseAnimInstance = PlayerCharacter->GetBaseAnimInstance();
+	UTHNAnimInstance* PlayerWorldAnimInstance = PlayerCharacter->GetWorldSpaceAnimInstance();
 	UAnimMontage* CurrentMontage = Cast<UAnimMontage>(Animation);
 
-	if (PlayerCharacter && PlayerAnimInstance && CurrentMontage)
+	if (PlayerCharacter && PlayerBaseAnimInstance && PlayerWorldAnimInstance && CurrentMontage)
 	{
 		if (PlayerCharacter->bMoveToMontageBreakout)
 		{
 			PlayerCharacter->bMoveToMontageBreakout = false;
-			FName CurrentSection = PlayerAnimInstance->Montage_GetCurrentSection(CurrentMontage);
-			PlayerAnimInstance->Montage_SetNextSection(CurrentSection, NextSectionName, CurrentMontage);
+			FName CurrentSection = PlayerBaseAnimInstance->Montage_GetCurrentSection(CurrentMontage);
+			PlayerBaseAnimInstance->Montage_SetNextSection(CurrentSection, NextSectionName, CurrentMontage);
+			PlayerWorldAnimInstance->Montage_SetNextSection(CurrentSection, NextSectionName, CurrentMontage);
 			PlayerCharacter->bHasBeenGrabbed = false;
 
 			if (PlayerCharacter->EnemyGrabbing && PlayerCharacter->EnemyGrabbing->GetMesh())

@@ -145,6 +145,8 @@ void ATHNPlayerCharacter::PlayGrabbedAnimation(FName EnemyType)
 		bBreakoutInputPressed = false;
 		BaseMeshAnimInstance->Montage_JumpToSection(EnemyType, GrabbedMontage);
 		BaseMeshAnimInstance->OnMontageEnded.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnMontageFinished);
+		WorldSpaceAnimInstance->Montage_JumpToSection(EnemyType, GrabbedMontage);
+		WorldSpaceAnimInstance->OnMontageEnded.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnMontageFinished);
 	}
 }
 
