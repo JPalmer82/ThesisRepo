@@ -15,21 +15,33 @@ ATHNPowerDistributor::ATHNPowerDistributor()
 	MeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
 	RootComponent = MeshComponent;
 	
-	for (int i = 0; i < EPoweredRooms::RoomCount; i++)
-	{
-		TEnumAsByte<EPoweredRooms> RoomEnum = EPoweredRooms(i);
-		FText EnumName = UEnum::GetDisplayValueAsText(RoomEnum);
-		FString Name = FString(TEXT("{0}_InteractBox"));
-		Name = FString::Format(*Name, {EnumName.ToString()});
-		UTHNInteractionBoxComponent* NewInteractBox = CreateDefaultSubobject<UTHNInteractionBoxComponent>(FName(Name));
-		NewInteractBox->SetupAttachment(RootComponent);
-		InteractionBoxes.Add(NewInteractBox);
-	}
+	// for (int i = 0; i < EPoweredRooms::RoomCount; i++)
+	// {
+	// 	TEnumAsByte<EPoweredRooms> RoomEnum = EPoweredRooms(i);
+	// 	FText EnumName = UEnum::GetDisplayValueAsText(RoomEnum);
+	// 	FString Name = FString(TEXT("{0}_InteractBox"));
+	// 	Name = FString::Format(*Name, {EnumName.ToString()});
+	// 	UTHNInteractionBoxComponent* NewInteractBox = CreateDefaultSubobject<UTHNInteractionBoxComponent>(FName(Name));
+	// 	NewInteractBox->SetupAttachment(RootComponent);
+	// 	InteractionBoxes.Add(NewInteractBox);
+	// }
 
-	InteractionBoxes[EPoweredRooms::Office]->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnOfficeInteract);
-	InteractionBoxes[EPoweredRooms::Experimentation]->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnExperimentationInteract);
-	InteractionBoxes[EPoweredRooms::ResearchAndDevelopment]->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnRnDInteract);
-	InteractionBoxes[EPoweredRooms::Security]->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnSecurityInteract);
+	OfficeInteractBox = CreateDefaultSubobject<UTHNInteractionBoxComponent>(FName("OfficeInteractBox"));
+	OfficeInteractBox->SetupAttachment(RootComponent);
+	
+	ExperimentationInteractBox = CreateDefaultSubobject<UTHNInteractionBoxComponent>(FName("ExperimentationInteractBox"));
+	ExperimentationInteractBox->SetupAttachment(RootComponent);
+	
+	RnDInteractBox = CreateDefaultSubobject<UTHNInteractionBoxComponent>(FName("RnDInteractBox"));
+	RnDInteractBox->SetupAttachment(RootComponent);
+	
+	SecurityInteractBox = CreateDefaultSubobject<UTHNInteractionBoxComponent>(FName("SecurityInteractBox"));
+	SecurityInteractBox->SetupAttachment(RootComponent);
+	
+	OfficeInteractBox->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnOfficeInteract);
+	ExperimentationInteractBox->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnExperimentationInteract);
+	RnDInteractBox->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnRnDInteract);
+	SecurityInteractBox->OnBoxInteract.AddUniqueDynamic(this, &ATHNPowerDistributor::OnSecurityInteract);
 }
 
 // Called when the game starts or when spawned

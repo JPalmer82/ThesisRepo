@@ -126,11 +126,15 @@ void ATHNPlayerCharacter::PlayGrabbedAnimation(FName EnemyType)
 	UTHNCameraManagerSubsystem* CameraSubsystem = GetGameInstance()->GetSubsystem<UTHNCameraManagerSubsystem>();
 	CameraSubsystem->ReturnToDefaultCamera(Cast<ATHNPlayerController>(UGameplayStatics::GetPlayerController(this, 0)));
 
+	GameManagerSubsystem->TrySwitchGameState(EGameState::Paused);
+	SwitchToMappingContext(ReloadInputMappingContext);
+
 	SetActorTickEnabled(true);
 	if (IsValid(GrabbedMontage))
 	{
 		BaseMeshAnimInstance->Montage_Play(GrabbedMontage);
 		WorldSpaceAnimInstance->Montage_Play(GrabbedMontage);
+		bBreakoutInputPressed = false;
 		BaseMeshAnimInstance->Montage_JumpToSection(EnemyType, GrabbedMontage);
 		BaseMeshAnimInstance->OnMontageEnded.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnMontageFinished);
 	}
@@ -152,7 +156,7 @@ void ATHNPlayerCharacter::OnMontageFinished(UAnimMontage* Montage, bool bInterru
 	else
 	{
 		GameManagerSubsystem->TrySwitchGameState(EGameState::Default);
-		bBreakoutInputPressed = false;
+		bMoveToMontageBreakout = false;
 	}
 }
 
@@ -262,8 +266,6 @@ void ATHNPlayerCharacter::Tick(float DeltaTime)
 		FRotator NewRotation = FMath::RInterpTo(GetActorRotation(), TargetRotation, GetWorld()->GetDeltaSeconds(), 15.0);
 		bUseControllerRotationYaw = false;
 		SetActorRotation(NewRotation);
-		GameManagerSubsystem->TrySwitchGameState(EGameState::Paused);
-		SwitchToMappingContext(ReloadInputMappingContext);
 	}
 }
 
@@ -650,10 +652,42 @@ void ATHNPlayerCharacter::TogglePause(const FInputActionValue& InputActionValue)
 
 void ATHNPlayerCharacter::OnHandleBreakoutInput(const FInputActionValue& InputActionValue)
 {
-	if (BaseMeshAnimInstance->Montage_IsPlaying(GrabbedMontage))
+	if (!BaseMeshAnimInstance->Montage_IsPlaying(GrabbedMontage))
 	{
-		bBreakoutInputPressed = true;
+		UE_LOG(LogTemp, Error, TEXT("montage is not playing"))
+		return;
 	}
+
+	if (!bWindowOpen)
+	{
+		UE_LOG(LogTemp, Error, TEXT("window is not open"))
+			return;
+	}
+
+	if (bBreakoutInputPressed)
+	{
+		UE_LOG(LogTemp, Error, TEXT("bBreakoutInputPressed"))
+		return;
+	}
+
+	for (int i = 0; i < BulletChambers.Num(); i++)
+	{
+		if (BulletChambers[CurrentBulletIndex])
+		{
+			bMoveToMontageBreakout = true;
+			bBreakoutInputPressed = true;
+			BulletChambers[CurrentBulletIndex] = false;
+			CurrentBulletIndex = (CurrentBulletIndex + 1) % 6;
+			OnRevolverFired.Broadcast(BulletChambers);
+			UE_LOG(LogTemp, Error, TEXT("Found Bullet! %d"), CurrentBulletIndex)
+			break;
+		}
+
+		CurrentBulletIndex = (CurrentBulletIndex + 1) % 6;
+		UE_LOG(LogTemp, Error, TEXT("CurrentCylinder = %d"), CurrentBulletIndex)
+	}
+
+	//UE_LOG(LogTemp, Error, TEXT("All Chambers are Empty! CurrentCylinder = %d"), CurrentBulletIndex)
 }
 
 void ATHNPlayerCharacter::HandleReloadEndInput(const FInputActionValue& InputActionValue)
@@ -855,43 +889,6 @@ void ATHNPlayerCharacter::HandleExperimentationClickStartInput(const FInputActio
 	}
 }
 
-void ATHNPlayerCharacter::HandleExperimentationClickEndInput(const FInputActionValue& InputActionValue)
-{
-	UE_LOG(LogTemp, Warning, TEXT("CLICK END"));
-	IsLookFrozen = false;
-	IsAdjustingPhaseAmp = false;
-	ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
-	if (Puzzle)
-	{
-		Puzzle->SetBLWaveActive(false);
-		Puzzle->SetBRWaveActive(false);
-	}
-}
-
-void ATHNPlayerCharacter::HandleWaveAdjustmentInput(const FInputActionValue& InputActionValue)
-{
-	if (!IsLookFrozen)
-		return;
-	
-	if (IsAdjustingPhaseAmp)
-	{
-		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
-		if (Puzzle)
-			Puzzle->AdjustPhaseAmp(InputActionValue.Get<FVector2D>().X, InputActionValue.Get<FVector2D>().Y);
-	}
-	else if (IsAdjustingFrequency)
-	{
-		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
-		if (Puzzle)
-			Puzzle->AdjustFrequency(InputActionValue.Get<FVector2D>().X);
-	}
-}
-
-void ATHNPlayerCharacter::HandleFreqAdjustmentInput(const FInputActionValue& InputActionValue)
-{
-	if (!IsLookFrozen)
-		return;
-}
 
 void ATHNPlayerCharacter::HandleFreqAdjustmentStartInput(const FInputActionValue& InputActionValue)
 {
@@ -932,6 +929,45 @@ void ATHNPlayerCharacter::HandleFreqAdjustmentStartInput(const FInputActionValue
 		}
 	}
 }
+
+void ATHNPlayerCharacter::HandleExperimentationClickEndInput(const FInputActionValue& InputActionValue)
+{
+	UE_LOG(LogTemp, Warning, TEXT("CLICK END"));
+	IsLookFrozen = false;
+	IsAdjustingPhaseAmp = false;
+	ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
+	if (Puzzle)
+	{
+		Puzzle->SetBLWaveActive(false);
+		Puzzle->SetBRWaveActive(false);
+	}
+}
+
+void ATHNPlayerCharacter::HandleWaveAdjustmentInput(const FInputActionValue& InputActionValue)
+{
+	if (!IsLookFrozen)
+		return;
+	
+	if (IsAdjustingPhaseAmp)
+	{
+		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
+		if (Puzzle)
+			Puzzle->AdjustPhaseAmp(InputActionValue.Get<FVector2D>().X, InputActionValue.Get<FVector2D>().Y);
+	}
+	else if (IsAdjustingFrequency)
+	{
+		ATHNExperimentationPuzzle* Puzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetExperimentationPuzzle();
+		if (Puzzle)
+			Puzzle->AdjustFrequency(InputActionValue.Get<FVector2D>().X);
+	}
+}
+
+void ATHNPlayerCharacter::HandleFreqAdjustmentInput(const FInputActionValue& InputActionValue)
+{
+	if (!IsLookFrozen)
+		return;
+}
+
 
 void ATHNPlayerCharacter::HandleFreqAdjustmentEndInput(const FInputActionValue& InputActionValue)
 {

@@ -280,7 +280,13 @@ public:
 	class ATHNPossessableCharacter* EnemyGrabbing = nullptr;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
+	bool bMoveToMontageBreakout = false;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Animation")
 	bool bBreakoutInputPressed = false;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Animation")
+	bool bWindowOpen = false;
 
 	/*****************************************************/
 	/*                    Pause Menu                     */

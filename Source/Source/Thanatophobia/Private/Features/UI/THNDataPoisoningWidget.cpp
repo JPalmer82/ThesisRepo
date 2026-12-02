@@ -7,16 +7,15 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Components/Image.h"
 #include "Components/TileView.h"
-#include "Components/WidgetComponent.h"
-#include "Core/THNPuzzleManagerSubsystem.h"
 #include "Features/Puzzles/THNDataPoisoningPuzzle.h"
+#include "Services/THNGameManagerSubsystem.h"
 
 void UTHNDataPoisoningWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 	
-	PuzzleManager = GetGameInstance()->GetSubsystem<UTHNPuzzleManagerSubsystem>();
-	DataPoisoningPuzzle = PuzzleManager->GetDataPoisoningPuzzle();
+	GameManager = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>();
+	DataPoisoningPuzzle = GameManager->GetDataPoisoningPuzzle();
 	
 	//WordTileView = CreateWidget<UTHNWordTileView>(this, WordTileViewBase);
 	

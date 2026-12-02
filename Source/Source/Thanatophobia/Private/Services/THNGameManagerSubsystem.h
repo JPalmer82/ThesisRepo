@@ -33,6 +33,15 @@ struct FGameFlags
 	bool ExperimentationPuzzleComplete = false;
 };
 
+USTRUCT(Blueprintable)
+struct FDataPoisoningWord
+{
+	GENERATED_BODY()
+	
+	FString Word = "NULL";
+	FString Sentiment = "NULL";
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnGameStateChangedDelegate, EGameState, PreviousGameState, EGameState, NextGameState);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGameFlagsChangedDelegate, FGameFlags, GameFlags);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerKilledDelegate);
@@ -61,6 +70,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ResetGame();
 	
+	UFUNCTION(BlueprintCallable, Category="Debug")
+	void Debug_ChangeGameFlags(FGameFlags NewGameFlags);
+	
 	//These blueprint functions will need to be replaced once the incubator puzzle is updated
 	UFUNCTION(BlueprintCallable)
 	void RegisterIncubatorPuzzle(AActor* InIncubatorPuzzleActor);
@@ -71,8 +83,8 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void OnExperimentationPuzzleComplete();
 	
-	UFUNCTION(BlueprintCallable, Category="Debug")
-	void Debug_ChangeGameFlags(FGameFlags NewGameFlags);
+	void RegisterDataPoisoningPuzzle(const TObjectPtr<ATHNDataPoisoningPuzzle> Puzzle);
+	TObjectPtr<ATHNDataPoisoningPuzzle> GetDataPoisoningPuzzle() const { return DataPoisoningPuzzle; }
 	
 	void RegisterOfficePuzzle(ATHNDataPoisoningPuzzle* InOfficePuzzle);
 	
@@ -100,6 +112,9 @@ private:
 	
 	UPROPERTY()
 	TObjectPtr<ATHNDataPoisoningPuzzle> OfficePuzzle;
+	
+	UPROPERTY()
+	TObjectPtr<ATHNDataPoisoningPuzzle> DataPoisoningPuzzle;
 	
 	UPROPERTY()
 	TObjectPtr<ATHNExperimentationPuzzle> ExperimentationPuzzle;

@@ -18,10 +18,8 @@ void UTHNPlayerInputWindowNotifyState::NotifyBegin(USkeletalMeshComponent* MeshC
 
 	if (ATHNPlayerCharacter* PlayerCharacter = Cast<ATHNPlayerCharacter>(MeshComp->GetOwner()))
 	{
-		if (bResetInputOnBegin)
-		{
-			PlayerCharacter->bBreakoutInputPressed = false;
-		}
+		PlayerCharacter->bMoveToMontageBreakout = false;
+		PlayerCharacter->bWindowOpen = true;
 	}
 }
 
@@ -45,9 +43,9 @@ void UTHNPlayerInputWindowNotifyState::NotifyTick(USkeletalMeshComponent* MeshCo
 
 	if (PlayerCharacter && PlayerAnimInstance && CurrentMontage)
 	{
-		if (PlayerCharacter->bBreakoutInputPressed)
+		if (PlayerCharacter->bMoveToMontageBreakout)
 		{
-			PlayerCharacter->bBreakoutInputPressed = false;
+			PlayerCharacter->bMoveToMontageBreakout = false;
 			FName CurrentSection = PlayerAnimInstance->Montage_GetCurrentSection(CurrentMontage);
 			PlayerAnimInstance->Montage_SetNextSection(CurrentSection, NextSectionName, CurrentMontage);
 			PlayerCharacter->bHasBeenGrabbed = false;
@@ -84,7 +82,7 @@ void UTHNPlayerInputWindowNotifyState::NotifyEnd(USkeletalMeshComponent* MeshCom
 
 	if (ATHNPlayerCharacter* PlayerCharacter = Cast<ATHNPlayerCharacter>(MeshComp->GetOwner()))
 	{
-		PlayerCharacter->bBreakoutInputPressed = false;
+		PlayerCharacter->bWindowOpen = false;
 	}
 }
 

@@ -28,8 +28,20 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
+	//UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	//TArray<TObjectPtr<UTHNInteractionBoxComponent>> InteractionBoxes;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TArray<TObjectPtr<UTHNInteractionBoxComponent>> InteractionBoxes;
+	TObjectPtr<UTHNInteractionBoxComponent> OfficeInteractBox;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TObjectPtr<UTHNInteractionBoxComponent> ExperimentationInteractBox;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TObjectPtr<UTHNInteractionBoxComponent> RnDInteractBox;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TObjectPtr<UTHNInteractionBoxComponent> SecurityInteractBox;
 	
 private:
 	UPROPERTY(EditDefaultsOnly, meta=(AllowPrivateAccess=true))

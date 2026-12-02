@@ -5,8 +5,8 @@
 
 #include "THNDataPoisoningWidget.h"
 #include "Blueprint/WidgetTree.h"
-#include "Core/THNPuzzleManagerSubsystem.h"
 #include "Features/Puzzles/THNDataPoisoningPuzzle.h"
+#include "Services/THNGameManagerSubsystem.h"
 
 void UTHNDataPoisoningWord::UpdateWord()
 {
@@ -30,7 +30,7 @@ void UTHNDataPoisoningWord::NativeConstruct()
 	Super::NativeConstruct();
 	
 	WordButton->OnClicked.AddDynamic(this, &UTHNDataPoisoningWord::OnButtonClicked);
-	DataPoisoningPuzzle = GetGameInstance()->GetSubsystem<UTHNPuzzleManagerSubsystem>()->GetDataPoisoningPuzzle();
+	DataPoisoningPuzzle = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>()->GetDataPoisoningPuzzle();
 	BaseButtonStyle = WordButton->GetStyle();
 }
 
