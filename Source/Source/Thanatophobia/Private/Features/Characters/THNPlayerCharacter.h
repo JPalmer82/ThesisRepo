@@ -106,6 +106,9 @@ private:
 	UPROPERTY(EditDefaultsOnly)
 	UAIPerceptionStimuliSourceComponent* StimuliSource;
 	
+	void EquipRevolver();
+	void EquipScanner();
+	
 	/*****************************************************/
 	/*                      Input                        */
 	/*****************************************************/
@@ -223,10 +226,13 @@ private:
 	UStaticMeshComponent* ProbePoint;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Probe", meta = (AllowPrivateAccess = "true"))
-	UStaticMeshComponent* Probe;
+	USkeletalMeshComponent* Probe;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Probe", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<USceneCaptureComponent2D> ProbeCaptureComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Probe")
-	UStaticMeshComponent* RestProbePosition;
+	UStaticMeshComponent* RestScannerPosition;
 
 	UPROPERTY(EditDefaultsOnly, meta = (AllowPrivateAccess = "true"))
 	TSubclassOf<AActor> RevolverBaseClass;
@@ -239,13 +245,13 @@ private:
 	USceneComponent* RevolverBasePosition;
 	
 	UPROPERTY(EditAnywhere, Category = "Probe")
-	bool bIsProbeEquipped;
+	bool bIsScannerEquipped;
 
 	UPROPERTY(EditAnywhere, Category = "Animation")
 	UAnimMontage* ReloadMontage;
 
 	UPROPERTY(EditAnywhere, Category = "Animation")
-	UAnimMontage* ProbeMontage;
+	UAnimMontage* ScannerMontage;
 	
 	UPROPERTY(EditAnywhere, Category = "Animation")
 	UAnimMontage* RevolverReloadMontage;

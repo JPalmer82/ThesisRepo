@@ -18,6 +18,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "THNPlayerController.h"
 #include "Animation/THNAnimInstance.h"
+#include "Components/SceneCaptureComponent2D.h"
 #include "Core/THNCameraManagerSubsystem.h"
 #include "Core/THNGameInstance.h"
 #include "Services/Interfaces/THNInteractableInterface.h"
@@ -64,21 +65,28 @@ ATHNPlayerCharacter::ATHNPlayerCharacter()
 	RevolverBasePosition->SetupAttachment(CameraComponent);
 	
 	Revolver = CreateDefaultSubobject<UChildActorComponent>(TEXT("Revolver"));
-	Revolver->SetupAttachment(WorldSpaceSkeletalMeshComponent, TEXT("HandSocket_R"));
+	Revolver->SetupAttachment(WorldSpaceSkeletalMeshComponent);
+	//Revolver->SetupAttachment(WorldSpaceSkeletalMeshComponent, TEXT("HandSocket_R"));
 	Revolver->SetChildActorClass(RevolverBaseClass);
 
+	Probe = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Probe"));
+	Probe->SetupAttachment(GetRootComponent());
+	
+	ProbeCaptureComponent = CreateDefaultSubobject<USceneCaptureComponent2D>(TEXT("CaptureComponent"));
+	ProbeCaptureComponent->SetupAttachment(Probe);
+	
 	ProbePoint = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ProbePoint"));
 	ProbePoint->SetupAttachment(CameraComponent);
 
-	RestProbePosition = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("RestProbePosition"));
-	RestProbePosition->SetupAttachment(WorldSpaceSkeletalMeshComponent);
+	RestScannerPosition = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("RestProbePosition"));
+	RestScannerPosition->SetupAttachment(WorldSpaceSkeletalMeshComponent);
 
 	StimuliSource = CreateDefaultSubobject<UAIPerceptionStimuliSourceComponent>(TEXT("StimuliSource"));
 	StimuliSource->RegisterForSense(UAISense_Sight::StaticClass());
 	StimuliSource->RegisterForSense(UAISense_Hearing::StaticClass());
 	StimuliSource->RegisterWithPerceptionSystem();
 
-	bIsProbeEquipped = false;
+	bIsScannerEquipped = false;
 	
 	bUseControllerRotationYaw = true;
 	
@@ -173,6 +181,26 @@ void ATHNPlayerCharacter::OnGameStateChanged(EGameState PreviousGameState, EGame
 	}
 }
 
+void ATHNPlayerCharacter::EquipRevolver()
+{
+	FAttachmentTransformRules AttachRules = FAttachmentTransformRules(
+		EAttachmentRule::SnapToTarget,
+		EAttachmentRule::KeepRelative,
+		EAttachmentRule::KeepWorld,
+		false);
+	Revolver->AttachToComponent(WorldSpaceSkeletalMeshComponent, AttachRules, TEXT("HandSocket_R"));
+}
+
+void ATHNPlayerCharacter::EquipScanner()
+{
+	FAttachmentTransformRules AttachRules = FAttachmentTransformRules(
+		EAttachmentRule::SnapToTarget,
+		EAttachmentRule::KeepRelative,
+		EAttachmentRule::KeepWorld,
+		false);
+	Probe->AttachToComponent(WorldSpaceSkeletalMeshComponent, AttachRules, TEXT("HandSocket_R"));
+}
+
 // Called when the game starts or when spawned
 void ATHNPlayerCharacter::BeginPlay()
 {
@@ -239,6 +267,9 @@ void ATHNPlayerCharacter::BeginPlay()
 	}
 	
 	GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
+	
+	//EquipRevolver();
+	EquipScanner();
 }
 
 void ATHNPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -388,7 +419,7 @@ void ATHNPlayerCharacter::HandleSprintInputEnd(const FInputActionValue& InputAct
 void ATHNPlayerCharacter::HandleAimStartInput(const FInputActionValue& InputActionValue)
 {
 	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("Aiming down sights"));
-	if (!bIsProbeEquipped)
+	if (!bIsScannerEquipped)
 	{
 		//CameraComponent->FieldOfView = 60.0f;
 		BaseMeshAnimInstance->IsAiming = true;
@@ -409,7 +440,7 @@ void ATHNPlayerCharacter::HandleShootInput(const FInputActionValue& InputActionV
 	if (BaseMeshAnimInstance->IsFiring || WorldSpaceAnimInstance->IsFiring)
 		return;
 
-	if (bIsProbeEquipped == true)
+	if (bIsScannerEquipped == true)
 	{
 		return;
 	}
@@ -491,30 +522,28 @@ void ATHNPlayerCharacter::HandleShootInput(const FInputActionValue& InputActionV
 
 void ATHNPlayerCharacter::HandleProbeInputStart(const FInputActionValue& InputActionValue)
 {
-	//GEngine->AddOnScreenDebugMessage(-4, 5.f, FColor::Yellow, TEXT("Equipping terminal"));
-	bIsProbeEquipped = true;
+	bIsScannerEquipped = true;
 	if (Probe) 
 	{
 		//Probe->SetWorldLocation(ProbePoint->GetComponentLocation());
-		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
-		Probe->AttachToComponent(ProbePoint, AttachRules);
+		//FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
+		//Probe->AttachToComponent(ProbePoint, AttachRules);
 
-		//BaseMeshAnimInstance->Montage_Play(ProbeMontage);
-		//WorldSpaceAnimInstance->Montage_Play(ProbeMontage);
+		BaseMeshAnimInstance->Montage_Play(ScannerMontage);
+		WorldSpaceAnimInstance->Montage_Play(ScannerMontage);
 	}
 }
 
 void ATHNPlayerCharacter::HandleProbeInputEnd(const FInputActionValue& InputActionValue)
 {
-	//GEngine->AddOnScreenDebugMessage(-5, 5.f, FColor::Yellow, TEXT("Unequipping terminal"));
-	bIsProbeEquipped = false;
+	bIsScannerEquipped = false;
 	if (Probe)
 	{
-		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
-		Probe->AttachToComponent(RestProbePosition, AttachRules);
+		//FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
+		//Probe->AttachToComponent(RestScannerPosition, AttachRules);
 
-		//BaseMeshAnimInstance->Montage_Stop(.3, ProbeMontage);
-		//WorldSpaceAnimInstance->Montage_Stop(.3, ProbeMontage);
+		BaseMeshAnimInstance->Montage_Stop(.3, ScannerMontage);
+		WorldSpaceAnimInstance->Montage_Stop(.3, ScannerMontage);
 	}
 }
 
