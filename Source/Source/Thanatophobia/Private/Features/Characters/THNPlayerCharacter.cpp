@@ -167,6 +167,14 @@ void ATHNPlayerCharacter::OnMontageFinished(UAnimMontage* Montage, bool bInterru
 	{
 		GameManagerSubsystem->TrySwitchGameState(EGameState::Default);
 		bMoveToMontageBreakout = false;
+		if (APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0))
+		{
+			float TargetYaw = GetActorRotation().Yaw;
+			FRotator ControllerRotation = PlayerController->GetControlRotation();
+			ControllerRotation.Yaw = TargetYaw;
+			PlayerController->SetControlRotation(ControllerRotation);
+			bUseControllerRotationYaw = true;
+		}
 	}
 }
 
@@ -286,7 +294,7 @@ void ATHNPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	}
 }
 
-// Called every frame
+// Called every frame, using this for the moment to make the player rotate to look at the enemies for the grabbing animations be oriented correct.
 void ATHNPlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
