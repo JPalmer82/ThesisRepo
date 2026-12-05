@@ -535,12 +535,12 @@ void ATHNPlayerCharacter::HandleProbeInputStart(const FInputActionValue& InputAc
 	bIsScannerEquipped = true;
 	if (Probe) 
 	{
-		//Probe->SetWorldLocation(ProbePoint->GetComponentLocation());
-		//FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
-		//Probe->AttachToComponent(ProbePoint, AttachRules);
+		Probe->SetWorldLocation(ProbePoint->GetComponentLocation());
+		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
+		Probe->AttachToComponent(ProbePoint, AttachRules);
 
-		BaseMeshAnimInstance->Montage_Play(ScannerMontage);
-		WorldSpaceAnimInstance->Montage_Play(ScannerMontage);
+		//BaseMeshAnimInstance->Montage_Play(ScannerMontage);
+		//WorldSpaceAnimInstance->Montage_Play(ScannerMontage);
 	}
 }
 
@@ -549,11 +549,11 @@ void ATHNPlayerCharacter::HandleProbeInputEnd(const FInputActionValue& InputActi
 	bIsScannerEquipped = false;
 	if (Probe)
 	{
-		//FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
-		//Probe->AttachToComponent(RestScannerPosition, AttachRules);
+		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
+		Probe->AttachToComponent(RestScannerPosition, AttachRules);
 
-		BaseMeshAnimInstance->Montage_Stop(.3, ScannerMontage);
-		WorldSpaceAnimInstance->Montage_Stop(.3, ScannerMontage);
+		//BaseMeshAnimInstance->Montage_Stop(.3, ScannerMontage);
+		//WorldSpaceAnimInstance->Montage_Stop(.3, ScannerMontage);
 	}
 }
 
