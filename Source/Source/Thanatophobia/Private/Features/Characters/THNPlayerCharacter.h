@@ -71,6 +71,8 @@ public:
 	UFUNCTION()
 	void OnMontageFinished(UAnimMontage* Montage, bool bInterrupted);
 	
+	void GrantPlayerScanner() {HasPlayerFoundScanner = true;}
+	
 private:
 	UFUNCTION()
 	void OnGameStateChanged(EGameState PreviousGameState, EGameState NewGameState);
@@ -245,8 +247,10 @@ private:
 	USceneComponent* RevolverBasePosition;
 	
 	UPROPERTY(EditAnywhere, Category = "Probe")
-	bool bIsScannerEquipped;
-
+	bool IsScannerEquipped;
+	
+	bool HasPlayerFoundScanner = false;
+	
 	UPROPERTY(EditAnywhere, Category = "Animation")
 	UAnimMontage* ReloadMontage;
 

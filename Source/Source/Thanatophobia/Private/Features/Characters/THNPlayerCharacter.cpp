@@ -86,7 +86,7 @@ ATHNPlayerCharacter::ATHNPlayerCharacter()
 	StimuliSource->RegisterForSense(UAISense_Hearing::StaticClass());
 	StimuliSource->RegisterWithPerceptionSystem();
 
-	bIsScannerEquipped = false;
+	IsScannerEquipped = false;
 	
 	bUseControllerRotationYaw = true;
 	
@@ -429,7 +429,7 @@ void ATHNPlayerCharacter::HandleSprintInputEnd(const FInputActionValue& InputAct
 void ATHNPlayerCharacter::HandleAimStartInput(const FInputActionValue& InputActionValue)
 {
 	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("Aiming down sights"));
-	if (!bIsScannerEquipped)
+	if (!IsScannerEquipped)
 	{
 		//CameraComponent->FieldOfView = 60.0f;
 		BaseMeshAnimInstance->IsAiming = true;
@@ -450,7 +450,7 @@ void ATHNPlayerCharacter::HandleShootInput(const FInputActionValue& InputActionV
 	if (BaseMeshAnimInstance->IsFiring || WorldSpaceAnimInstance->IsFiring)
 		return;
 
-	if (bIsScannerEquipped == true)
+	if (IsScannerEquipped == true)
 	{
 		return;
 	}
@@ -532,7 +532,10 @@ void ATHNPlayerCharacter::HandleShootInput(const FInputActionValue& InputActionV
 
 void ATHNPlayerCharacter::HandleProbeInputStart(const FInputActionValue& InputActionValue)
 {
-	bIsScannerEquipped = true;
+	if (!HasPlayerFoundScanner)
+		return;
+	
+	IsScannerEquipped = true;
 	if (Probe) 
 	{
 		Probe->SetWorldLocation(ProbePoint->GetComponentLocation());
@@ -546,7 +549,10 @@ void ATHNPlayerCharacter::HandleProbeInputStart(const FInputActionValue& InputAc
 
 void ATHNPlayerCharacter::HandleProbeInputEnd(const FInputActionValue& InputActionValue)
 {
-	bIsScannerEquipped = false;
+	if (!HasPlayerFoundScanner)
+		return;
+	
+	IsScannerEquipped = false;
 	if (Probe)
 	{
 		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
