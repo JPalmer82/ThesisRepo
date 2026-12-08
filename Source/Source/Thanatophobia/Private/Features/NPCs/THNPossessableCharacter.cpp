@@ -36,6 +36,9 @@ ATHNPossessableCharacter::ATHNPossessableCharacter()
 
 	GrabSphere = CreateDefaultSubobject<UTHNGrabSphereComponent>("GrabSphereComponent");
 	GrabSphere->SetupAttachment(GetRootComponent());
+
+	GrabbedPlayerPosition = CreateDefaultSubobject<USceneComponent>(TEXT("GrabbedPlayerPosition"));
+	GrabbedPlayerPosition->SetupAttachment(GetRootComponent());
 }
 
 // Called when the game starts or when spawned

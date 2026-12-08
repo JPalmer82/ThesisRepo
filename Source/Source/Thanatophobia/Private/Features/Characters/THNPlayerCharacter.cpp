@@ -307,6 +307,9 @@ void ATHNPlayerCharacter::Tick(float DeltaTime)
 		FRotator NewRotation = FMath::RInterpTo(GetActorRotation(), TargetRotation, GetWorld()->GetDeltaSeconds(), 15.0);
 		bUseControllerRotationYaw = false;
 		SetActorRotation(NewRotation);
+
+		FVector GrabbedPosition = FMath::VInterpTo(PlayerLocation, EnemyGrabbing->GrabbedPlayerPosition->GetComponentLocation(), DeltaTime, 15.0);
+		SetActorLocation(GrabbedPosition);
 	}
 }
 

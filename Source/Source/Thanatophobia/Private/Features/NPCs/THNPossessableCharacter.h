@@ -68,4 +68,7 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite,  Category = "Enemy Type")
 	FName EnemyType;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Grabbed Player Position")
+	USceneComponent* GrabbedPlayerPosition;
 };
