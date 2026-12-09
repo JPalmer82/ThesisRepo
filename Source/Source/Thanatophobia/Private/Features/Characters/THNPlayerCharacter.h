@@ -113,7 +113,12 @@ private:
 	UAIPerceptionStimuliSourceComponent* StimuliSource;
 	
 	void EquipRevolver();
+	void UnequipRevolver();
 	void EquipScanner();
+	void UnequipScanner();
+	
+	UFUNCTION(BlueprintCallable)
+	void SwitchToRevolver();
 	
 	/*****************************************************/
 	/*                      Input                        */

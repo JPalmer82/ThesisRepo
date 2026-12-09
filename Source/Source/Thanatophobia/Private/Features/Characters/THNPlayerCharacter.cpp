@@ -218,6 +218,16 @@ void ATHNPlayerCharacter::EquipRevolver()
 	Revolver->AttachToComponent(WorldSpaceSkeletalMeshComponent, AttachRules, TEXT("HandSocket_R"));
 }
 
+void ATHNPlayerCharacter::UnequipRevolver()
+{
+	FAttachmentTransformRules AttachRules = FAttachmentTransformRules(
+		EAttachmentRule::SnapToTarget,
+		EAttachmentRule::KeepRelative,
+		EAttachmentRule::KeepWorld,
+		false);
+	Revolver->AttachToComponent(RootComponent, AttachRules);
+}
+
 void ATHNPlayerCharacter::EquipScanner()
 {
 	FAttachmentTransformRules AttachRules = FAttachmentTransformRules(
@@ -226,6 +236,16 @@ void ATHNPlayerCharacter::EquipScanner()
 		EAttachmentRule::KeepWorld,
 		false);
 	Probe->AttachToComponent(WorldSpaceSkeletalMeshComponent, AttachRules, TEXT("HandSocket_R"));
+}
+
+void ATHNPlayerCharacter::UnequipScanner()
+{
+	FAttachmentTransformRules AttachRules = FAttachmentTransformRules(
+		EAttachmentRule::SnapToTarget,
+		EAttachmentRule::KeepRelative,
+		EAttachmentRule::KeepWorld,
+		false);
+	Probe->AttachToComponent(RootComponent, AttachRules);
 }
 
 // Called when the game starts or when spawned
@@ -296,8 +316,8 @@ void ATHNPlayerCharacter::BeginPlay()
 	
 	GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
 	
-	//EquipRevolver();
-	EquipScanner();
+	EquipRevolver();
+	//EquipScanner();
 }
 
 void ATHNPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -559,13 +579,21 @@ void ATHNPlayerCharacter::HandleProbeInputStart(const FInputActionValue& InputAc
 	IsScannerEquipped = true;
 	if (Probe) 
 	{
-		Probe->SetWorldLocation(ProbePoint->GetComponentLocation());
-		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
-		Probe->AttachToComponent(ProbePoint, AttachRules);
+		//Probe->SetWorldLocation(ProbePoint->GetComponentLocation());
+		//FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
+		//Probe->AttachToComponent(ProbePoint, AttachRules);
 
-		//BaseMeshAnimInstance->Montage_Play(ScannerMontage);
-		//WorldSpaceAnimInstance->Montage_Play(ScannerMontage);
+		UnequipRevolver();
+		EquipScanner();
+		BaseMeshAnimInstance->Montage_Play(ScannerMontage);
+		WorldSpaceAnimInstance->Montage_Play(ScannerMontage);
 	}
+}
+
+void ATHNPlayerCharacter::SwitchToRevolver()
+{
+	UnequipScanner();
+	EquipRevolver();
 }
 
 void ATHNPlayerCharacter::HandleProbeInputEnd(const FInputActionValue& InputActionValue)
@@ -576,11 +604,8 @@ void ATHNPlayerCharacter::HandleProbeInputEnd(const FInputActionValue& InputActi
 	IsScannerEquipped = false;
 	if (Probe)
 	{
-		FAttachmentTransformRules AttachRules = FAttachmentTransformRules(EAttachmentRule::SnapToTarget, false);
-		Probe->AttachToComponent(RestScannerPosition, AttachRules);
-
-		//BaseMeshAnimInstance->Montage_Stop(.3, ScannerMontage);
-		//WorldSpaceAnimInstance->Montage_Stop(.3, ScannerMontage);
+		BaseMeshAnimInstance->Montage_JumpToSection("Unequip", ScannerMontage);
+		WorldSpaceAnimInstance->Montage_JumpToSection("Unequip", ScannerMontage);
 	}
 }
 
