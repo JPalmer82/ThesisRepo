@@ -63,6 +63,11 @@ void ATHNPossessableCharacter::BeginPlay()
 		AIManager->AIEnemies.Add(this);
 		UE_LOG(LogTemp, Log, TEXT("Added %s to the AI Manager List"), *this->GetName())
 	}
+
+	if (!IsValid(SpawnPoint))
+	{
+		UE_LOG(LogTemp, Error, TEXT("%s does not have a Spawn Point!"), *this->GetName())
+	}
 }
 
 void ATHNPossessableCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)

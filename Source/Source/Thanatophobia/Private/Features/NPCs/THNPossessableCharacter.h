@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Runtime/Engine/Classes/Engine/TargetPoint.h"
 
 #include "THNGrabSphereComponent.h"
 
@@ -71,4 +72,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Grabbed Player Position")
 	USceneComponent* GrabbedPlayerPosition;
+
+	UPROPERTY(EditAnywhere, Category = "Spawn Point")
+	ATargetPoint* SpawnPoint;
 };

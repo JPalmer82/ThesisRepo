@@ -197,6 +197,15 @@ void ATHNPlayerCharacter::OnGameFlagsChanged(FGameFlags GameFlags)
 	{
 		HasPlayerFoundScanner = true;
 	}
+
+	if (GameFlags.IncubatorPuzzleComplete)
+	{
+		UTHNAIManagerSubsystem* AIManager = GameInstance->GetSubsystem<UTHNAIManagerSubsystem>();
+		if (IsValid(AIManager))
+		{
+			AIManager->SpawnEnemiesInPlaces();
+		}
+	}
 }
 
 void ATHNPlayerCharacter::EquipRevolver()

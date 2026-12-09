@@ -43,6 +43,9 @@ public:
 	UFUNCTION()
 	void DronePossession();
 
+	UFUNCTION()
+	void SpawnEnemiesInPlaces();
+
 private:
 	UPROPERTY(EditDefaultsOnly, Category = "Activation")
 	float ActivationWaitTime = 2.0f;

@@ -112,3 +112,13 @@ void UTHNAIManagerSubsystem::DronePossession()
 		ClosestEnemy->GetComponentByClass<UTHNPossessableActorComponent>()->RandomizePossessionPosition();
 	}
 }
+
+void UTHNAIManagerSubsystem::SpawnEnemiesInPlaces()
+{
+	for (ATHNPossessableCharacter* Enemy : AIEnemies)
+	{
+		Enemy->SetActorLocation(Enemy->SpawnPoint->GetActorLocation());
+	}
+	DeactivatePreviousEnemy();
+	ActivateClosestEnemy();
+}
