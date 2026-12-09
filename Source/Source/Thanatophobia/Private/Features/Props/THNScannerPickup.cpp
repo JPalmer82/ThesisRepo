@@ -4,6 +4,7 @@
 #include "Features/Props/THNScannerPickup.h"
 
 #include "Features/Characters/THNPlayerCharacter.h"
+#include "Services/THNGameManagerSubsystem.h"
 #include "Utility/THNInteractionBoxComponent.h"
 
 // Sets default values
@@ -41,8 +42,11 @@ void ATHNScannerPickup::Pickup(AActor* InitiatorActor)
 {
 	if (ATHNPlayerCharacter* Player = Cast<ATHNPlayerCharacter>(InitiatorActor))
 	{
-		Player->GrantPlayerScanner();
-		SkeletalMesh->SetVisibility(false);
+		if (UTHNGameManagerSubsystem* GameManager = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>())
+		{
+			GameManager->GrantPlayerScanner();
+			SkeletalMesh->SetVisibility(false);
+		}
 	}
 }
 

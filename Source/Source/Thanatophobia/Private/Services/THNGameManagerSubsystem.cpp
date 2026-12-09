@@ -91,6 +91,12 @@ void UTHNGameManagerSubsystem::RegisterExperimentationPuzzle(ATHNExperimentation
 	}
 }
 
+void UTHNGameManagerSubsystem::GrantPlayerScanner()
+{
+	CurrentGameFlags.ScannerAcquired = true;
+	OnGameFlagsChanged.Broadcast(CurrentGameFlags);
+}
+
 void UTHNGameManagerSubsystem::RegisterDataPoisoningPuzzle(const TObjectPtr<ATHNDataPoisoningPuzzle> Puzzle)
 {
 	if (DataPoisoningPuzzle == nullptr)

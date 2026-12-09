@@ -31,6 +31,9 @@ struct FGameFlags
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool ExperimentationPuzzleComplete = false;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool ScannerAcquired = false;
 };
 
 USTRUCT(Blueprintable)
@@ -95,6 +98,8 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	ATHNExperimentationPuzzle* GetExperimentationPuzzle() const { return ExperimentationPuzzle; }
+	
+	void GrantPlayerScanner();
 	
 private:
 	EGameState CurrentGameState = EGameState::Default;

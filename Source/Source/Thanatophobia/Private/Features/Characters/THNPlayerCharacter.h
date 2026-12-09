@@ -9,6 +9,7 @@
 #include "Perception/AISense_Sight.h"
 #include "THNPlayerCharacter.generated.h"
 
+struct FGameFlags;
 class ATHNRevolver;
 class UTHNRevolverComponent;
 class UTHNGameManagerSubsystem;
@@ -71,11 +72,14 @@ public:
 	UFUNCTION()
 	void OnMontageFinished(UAnimMontage* Montage, bool bInterrupted);
 	
-	void GrantPlayerScanner() {HasPlayerFoundScanner = true;}
+	//void GrantPlayerScanner() {HasPlayerFoundScanner = true;}
 	
 private:
 	UFUNCTION()
 	void OnGameStateChanged(EGameState PreviousGameState, EGameState NewGameState);
+	
+	UFUNCTION()
+	void OnGameFlagsChanged(FGameFlags GameFlags);
 	
 	UPROPERTY()
 	UTHNGameInstance* GameInstance;

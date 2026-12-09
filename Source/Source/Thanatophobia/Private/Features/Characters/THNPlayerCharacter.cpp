@@ -191,6 +191,14 @@ void ATHNPlayerCharacter::OnGameStateChanged(EGameState PreviousGameState, EGame
 	}
 }
 
+void ATHNPlayerCharacter::OnGameFlagsChanged(FGameFlags GameFlags)
+{
+	if (GameFlags.ScannerAcquired)
+	{
+		HasPlayerFoundScanner = true;
+	}
+}
+
 void ATHNPlayerCharacter::EquipRevolver()
 {
 	FAttachmentTransformRules AttachRules = FAttachmentTransformRules(
@@ -223,6 +231,7 @@ void ATHNPlayerCharacter::BeginPlay()
 		{
 			GameManagerSubsystem = GameManager;
 			GameManagerSubsystem->OnGameStateChanged.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnGameStateChanged);
+			GameManagerSubsystem->OnGameFlagsChanged.AddUniqueDynamic(this, &ATHNPlayerCharacter::OnGameFlagsChanged);
 			GameManagerSubsystem->RegisterPlayerCharacter(this);
 			GameManagerSubsystem->TrySwitchGameState(EGameState::Default);
 		}
