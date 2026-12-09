@@ -296,8 +296,8 @@ void ATHNPlayerCharacter::BeginPlay()
 	
 	GetCharacterMovement()->MaxWalkSpeed = MaxWalkSpeed;
 	
-	EquipRevolver();
-	//EquipScanner();
+	//EquipRevolver();
+	EquipScanner();
 }
 
 void ATHNPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
