@@ -23,6 +23,18 @@ struct FGameFlags
 {
 	GENERATED_BODY()
 	
+	/*****************************************/
+	/*              Progression              */
+	/****************************************/
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool ScannerAcquired = false;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool RnDEncounterCompleted = false;
+	
+	/*****************************************/
+	/*                Puzzles                */
+	/****************************************/
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool IncubatorPuzzleComplete = false;
 	
@@ -31,9 +43,6 @@ struct FGameFlags
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool ExperimentationPuzzleComplete = false;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool ScannerAcquired = false;
 };
 
 USTRUCT(Blueprintable)

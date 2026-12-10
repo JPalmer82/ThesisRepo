@@ -6,6 +6,7 @@
 #include "BehaviorTree/BlackboardComponent.h"
 
 #include "Features/NPCs/THNPossessableActorComponent.h"
+#include "Services/THNGameManagerSubsystem.h"
 
 // Sets default values
 ATHNDroneCharacter::ATHNDroneCharacter()
@@ -45,4 +46,14 @@ void ATHNDroneCharacter::DeactivateParent()
 	}
 
 	PossessedOwner->GetComponentByClass<UTHNPossessableActorComponent>()->ClearPossessionPositions();
+	
+	if (UTHNGameManagerSubsystem* GM = GetGameInstance()->GetSubsystem<UTHNGameManagerSubsystem>())
+	{
+		if (!GM->GetGameFlags().RnDEncounterCompleted)
+		{
+			FGameFlags NewFlags = GM->GetGameFlags();
+			NewFlags.RnDEncounterCompleted = true;
+			GM->Debug_ChangeGameFlags(NewFlags);
+		}
+	}
 }

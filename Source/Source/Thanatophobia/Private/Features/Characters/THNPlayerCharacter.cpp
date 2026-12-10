@@ -193,17 +193,13 @@ void ATHNPlayerCharacter::OnGameStateChanged(EGameState PreviousGameState, EGame
 
 void ATHNPlayerCharacter::OnGameFlagsChanged(FGameFlags GameFlags)
 {
-	if (GameFlags.ScannerAcquired)
-	{
-		HasPlayerFoundScanner = true;
-	}
-
-	if (GameFlags.IncubatorPuzzleComplete)
+	if (GameFlags.ScannerAcquired && !HasPlayerFoundScanner)
 	{
 		UTHNAIManagerSubsystem* AIManager = GameInstance->GetSubsystem<UTHNAIManagerSubsystem>();
 		if (IsValid(AIManager))
 		{
 			AIManager->SpawnEnemiesInPlaces();
+			HasPlayerFoundScanner = true;
 		}
 	}
 }
